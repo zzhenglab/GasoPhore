@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="132" viewBox="0 0 490 132" role="img" aria-labelledby="logo-title">
+<title id="logo-title">GasoPhore, a molecular guest inside a connected porous cage</title>
+<rect width="490" height="132" fill="white"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M33 49 67 29 101 48 101 85 68 105 33 85Z" fill="#eef7f6" stroke="#56669e" stroke-width="4"/>
+  <path d="m33 49 13-14 33-19 34 20-12 12-34-19Z" fill="#e5e6f2" stroke="#728ab9" stroke-width="2.8"/>
+  <path d="m101 48 12-12v37l-12 12Z" fill="#c9e9e5" stroke="#728ab9" stroke-width="2.8"/>
+  <path d="m33 85 13-13V35m0 37 33 19 22-13" fill="none" stroke="#a2b5c6" stroke-width="2.3" stroke-dasharray="4 5"/>
+  <path d="m54 71 21-12" stroke="white" stroke-width="11"/>
+  <path d="m54 71 21-12" stroke="#56669e" stroke-width="5"/>
+  <circle cx="55" cy="71" r="8.5" fill="#50b9ae" stroke="#35686d" stroke-width="1.5"/>
+  <circle cx="75" cy="60" r="6.8" fill="#f5ccbc" stroke="#885e68" stroke-width="1.5"/>
+  <g stroke="white" stroke-width="1.8"><circle cx="33" cy="49" r="5.2" fill="#56669e"/><circle cx="67" cy="29" r="5.2" fill="#56669e"/><circle cx="101" cy="48" r="5.2" fill="#56669e"/><circle cx="101" cy="85" r="5.2" fill="#50b9ae"/><circle cx="68" cy="105" r="5.2" fill="#50b9ae"/><circle cx="33" cy="85" r="5.2" fill="#50b9ae"/></g>
+</g>
+<text x="137" y="87" font-family="Arial,Helvetica,sans-serif" font-size="58" font-weight="600" letter-spacing="-2.6" fill="#283038">Gaso<tspan fill="#56669e">Phore</tspan></text>
+</svg>

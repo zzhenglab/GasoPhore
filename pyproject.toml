@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gasophore"
+version = "1.0.0"
+description = "Scientific skills and acquisition experiments for porous gas reservoirs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  {name = "Saeun Park"}, {name = "Bin Feng"}, {name = "Shyam Chand Pal"}, {name = "Zhiling Zheng"}
+]
+dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2"]
+
+[project.optional-dependencies]
+agent = ["openai>=1.80,<3"]
+chemistry = ["rdkit>=2023.9", "scikit-learn>=1.4,<2"]
+geometry = ["gemmi>=0.6.5,<1"]
+
+[project.urls]
+Repository = "https://github.com/zzhenglab/GasoPhore"
+Data = "https://github.com/zzhenglab/GasoPhore/tree/v1.0.0/data"
+
+[project.scripts]
+gasophore = "gasophore.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/gasophore/data" = ["data/*.csv", "data/*.gz", "data/*.json", "data/*.zip", "data/README.md"]
+"share/gasophore/skills" = ["skills/README.md"]
+"share/gasophore/skills/porous-literature" = ["skills/porous-literature/SKILL.md"]
+"share/gasophore/skills/porous-design" = ["skills/porous-design/SKILL.md"]
+"share/gasophore/skills/porous-campaign" = ["skills/porous-campaign/SKILL.md"]
+"share/gasophore/skills/screen-learning" = ["skills/screen-learning/SKILL.md"]
+"share/gasophore/skills/porous-sorption" = ["skills/porous-sorption/SKILL.md"]
+"share/gasophore/skills/porous-structure" = ["skills/porous-structure/SKILL.md"]
+"share/gasophore/skills/porous-surface" = ["skills/porous-surface/SKILL.md"]
+"share/gasophore/skills/porous-charge" = ["skills/porous-charge/SKILL.md"]
+"share/gasophore/skills/linker-chemistry" = ["skills/linker-chemistry/SKILL.md"]
+"share/gasophore/skills/molecular-ensembles" = ["skills/molecular-ensembles/SKILL.md"]
+"share/gasophore/skills/aqueous-speciation" = ["skills/aqueous-speciation/SKILL.md"]
+"share/gasophore/skills/gas-water-equilibrium" = ["skills/gas-water-equilibrium/SKILL.md"]
+"share/gasophore/skills/isotope-accounting" = ["skills/isotope-accounting/SKILL.md"]
+"share/gasophore/skills/acellular-assay-evidence" = ["skills/acellular-assay-evidence/SKILL.md"]
+"share/gasophore/skills/biochemical-kinetics" = ["skills/biochemical-kinetics/SKILL.md"]
+"share/gasophore/skills/compartment-exchange" = ["skills/compartment-exchange/SKILL.md"]
+"share/gasophore/skills/molecular-partition-evidence" = ["skills/molecular-partition-evidence/SKILL.md"]

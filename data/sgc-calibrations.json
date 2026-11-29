@@ -1,0 +1,20 @@
+{
+  "species": "NO",
+  "observable": "Basal-subtracted activity of purified soluble guanylyl cyclase, normalized to its assay maximum",
+  "assay_fits": [
+    {
+      "id": "griffiths_2003",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/14645665/",
+      "locator": "Purified bovine lung enzyme, chemical concentration clamp, reported half-maximal concentration and slope",
+      "half_response_nM": 1.7,
+      "hill_exponent": 1
+    },
+    {
+      "id": "bellamy_2002",
+      "source": "https://www.jbc.org/article/S0021925820700335/pdf",
+      "locator": "Figure 2a, purified receptor with an erythrocyte clamp, normalized one-minute response",
+      "half_response_nM": 3.9,
+      "hill_exponent": 2.1
+    }
+  ]
+}

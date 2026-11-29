@@ -1,0 +1,32 @@
+{
+  "schema": "first-order-assays/1",
+  "observations": [
+    {
+      "id": "sGC-heme-GTP", "specimen": "Purified soluble guanylate cyclase", "observable": "NO dissociation from the heme", "condition": "GTP present",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1201615/", "locator": "Cary et al., Results, nucleotide effects on heme off-rate",
+      "model": "single_exponential", "quantity": "rate", "value": 0.18, "plus_minus": 0.01, "unit": "1/s",
+      "reported_half_time": {"value": 3.9, "unit": "s", "rounding_step": 0.1}
+    },
+    {
+      "id": "sGC-heme-ATP-GTP", "specimen": "Purified soluble guanylate cyclase", "observable": "NO dissociation from the heme", "condition": "ATP and GTP present",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1201615/", "locator": "Cary et al., Results, nucleotide effects on heme off-rate",
+      "model": "single_exponential", "quantity": "rate", "value": 0.00031, "plus_minus": 0.00002, "unit": "1/s",
+      "reported_half_time": {"value": 37, "unit": "min", "rounding_step": 1}
+    },
+    {
+      "id": "cerebellar-sGC-deactivation", "specimen": "Intact rat cerebellar cells", "observable": "Loss of sGC activity after NO removal", "condition": "Cellular enzyme deactivation",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11073946/", "locator": "Bellamy and Garthwaite, abstract, deactivation experiment",
+      "model": "single_exponential", "quantity": "rate", "value": 3.7, "unit": "1/s"
+    },
+    {
+      "id": "myoglobin-CO-photolysis", "specimen": "Sperm whale carboxymyoglobin", "observable": "Formation of deoxymyoglobin and solvated CO after photolysis", "condition": "20 °C, photoacoustic calorimetry",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/3442656/", "locator": "Westrick et al., abstract, solvent-separated product phase",
+      "model": "single_exponential", "quantity": "half_time", "value": 702, "plus_minus": 31, "unit": "ns"
+    },
+    {
+      "id": "SQOR-charge-transfer-decay", "specimen": "Purified human sulfide quinone oxidoreductase", "observable": "Decay of the binary enzyme–sulfide charge-transfer intermediate", "condition": "Stopped-flow spectroscopy, sulfide without added CoQ1",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4599011/", "locator": "Mishanina et al., Figure 3C–D and accompanying Results",
+      "model": "single_exponential", "quantity": "rate", "value": 0.2, "unit": "1/s"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "source": {
+    "temperature_K": 298.15,
+    "solvent": "pure liquid water",
+    "water_density_kg_m3": "997.04704",
+    "density_source": "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7732185&Type=IsoBar&Digits=8&THigh=298.16&TLow=298.15&TInc=0.01&P=1&TUnit=K&PUnit=bar&DUnit=kg%2Fm3&RefState=DEF",
+    "sander_compilation": "https://doi.org/10.5194/acp-23-10901-2023",
+    "nist_method_definitions": "https://webbook.nist.gov/chemistry/solubili.html",
+    "nist_row_fields": [
+      "k0_mol_per_kg_water_per_bar",
+      "d_ln_k0_per_d_inverse_T_K",
+      "original_method_code"
+    ],
+    "nist_references": "All three WebBook tables display N/A for the row-level citation. Case and repeated rows are preserved.",
+    "selection": "Use a measured pure-water source with an explicit temperature fit for each species. The evaluated fit and the displayed value share the underlying study. They provide a numerical check, not an independent experiment.",
+    "scope": "Infinite-dilution solubility of molecular gas in pure water. Molecular H2S and total dissolved sulfide are different observables. A framework, a mixture, a reaction or a different liquid requires its own evidence.",
+    "precision": "The chosen Sander entries have two significant digits. The database rows give no common confidence interval. Fit digits below the source resolution check arithmetic.",
+    "gases": {
+      "NO": {
+        "cas": "10102-43-9",
+        "nist_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C10102439&Mask=10",
+        "nist_rows": [
+          [
+            "0.0019",
+            1400,
+            "L"
+          ],
+          [
+            "0.0019",
+            1700,
+            "Q"
+          ],
+          [
+            "0.0019",
+            null,
+            "C"
+          ],
+          [
+            "0.0019",
+            1500,
+            "L"
+          ],
+          [
+            "0.0014",
+            null,
+            "M"
+          ],
+          [
+            "7.9E-7",
+            3800,
+            "L"
+          ]
+        ],
+        "sander_url": "https://henrys-law.org/henry/casrn/10102-43-9",
+        "measured_source": "Winkler (1901)",
+        "measured_doi": "https://doi.org/10.1002/CBER.19010340210",
+        "method": "M",
+        "fit_note": "82",
+        "Hcp_mol_m3_Pa": "0.000019",
+        "slope_K": 1400,
+        "fit_coefficients": [
+          "-184.00016",
+          "+8924.35015",
+          "+25.13228"
+        ]
+      },
+      "CO": {
+        "cas": "630-08-0",
+        "nist_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=10",
+        "nist_rows": [
+          [
+            "0.00099",
+            1300,
+            "L"
+          ],
+          [
+            "0.00095",
+            1600,
+            "Q"
+          ],
+          [
+            "0.00086",
+            null,
+            "Q"
+          ],
+          [
+            "0.00095",
+            1300,
+            "L"
+          ],
+          [
+            "0.00082",
+            null,
+            "c"
+          ],
+          [
+            "0.0074",
+            null,
+            "M"
+          ]
+        ],
+        "sander_url": "https://henrys-law.org/henry/casrn/630-08-0",
+        "measured_source": "Rettich et al. (1982)",
+        "measured_doi": "https://doi.org/10.1002/BBPC.198200051",
+        "method": "M",
+        "fit_note": "377",
+        "Hcp_mol_m3_Pa": "0.0000097",
+        "slope_K": 1300,
+        "fit_coefficients": [
+          "-188.21734",
+          "+8974.05710",
+          "+25.72558"
+        ]
+      },
+      "H2S": {
+        "cas": "7783-06-4",
+        "nist_url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7783064&Mask=10",
+        "nist_rows": [
+          [
+            "0.087",
+            2100,
+            "M"
+          ],
+          [
+            "0.10",
+            2000,
+            "L"
+          ],
+          [
+            "0.10",
+            2300,
+            "Q"
+          ],
+          [
+            "0.10",
+            2200,
+            "L"
+          ],
+          [
+            "0.097",
+            2200,
+            "X"
+          ],
+          [
+            "0.10",
+            2100,
+            "L"
+          ],
+          [
+            "0.10",
+            2100,
+            "L"
+          ],
+          [
+            "0.10",
+            null,
+            "R"
+          ],
+          [
+            "0.0010",
+            2300,
+            "X"
+          ]
+        ],
+        "sander_url": "https://henrys-law.org/henry/casrn/7783-06-4",
+        "measured_source": "Clarke & Glew (1971)",
+        "measured_doi": "https://doi.org/10.1139/V71-116",
+        "method": "M",
+        "fit_note": "168",
+        "Hcp_mol_m3_Pa": "0.0010",
+        "slope_K": 2100,
+        "fit_coefficients": [
+          "-133.37136",
+          "+7422.07661",
+          "+17.82904"
+        ]
+      }
+    }
+  },
+  "source_table_projection_sha256": "099584c0101d2a17645814259e22235037b6f9a1cdb41e83e05f890df0cbb11b",
+  "checks": {
+    "NO": {
+      "evaluated_fit_mol_m3_Pa": 1.8941657794407215e-05,
+      "converted_mol_kg_bar_two_significant_digits": "0.0019",
+      "maximum_relative_round_trip_error": "0.00000",
+      "evaluated_fit_relative_to_printed": -0.0030706423996202936
+    },
+    "CO": {
+      "evaluated_fit_mol_m3_Pa": 9.691853344498782e-06,
+      "converted_mol_kg_bar_two_significant_digits": "0.00097",
+      "maximum_relative_round_trip_error": "0.00000",
+      "evaluated_fit_relative_to_printed": -0.0008398613918781939
+    },
+    "H2S": {
+      "evaluated_fit_mol_m3_Pa": 0.0010129247661330226,
+      "converted_mol_kg_bar_two_significant_digits": "0.10",
+      "maximum_relative_round_trip_error": "0.00000",
+      "evaluated_fit_relative_to_printed": 0.012924766133022514
+    }
+  }
+}

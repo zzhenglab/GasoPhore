@@ -1,0 +1,9 @@
+material_name,NO_molecules_per_unit_cell,artery_preparation,n,mean_max_relaxation_percent,SEM_percent,source_doi
+CPO-27(Mg),0.1,intact,6,48.4,6.88,10.1039/C5RA24023A
+CPO-27(Mg),0.1,denuded,6,49.1,7.51,10.1039/C5RA24023A
+"CPO-27(Mg), 1% Ni",0.8,intact,6,51.6,3.6,10.1039/C5RA24023A
+"CPO-27(Mg), 1% Ni",0.8,denuded,5,66.9,3.74,10.1039/C5RA24023A
+"CPO-27(Mg), 10% Ni",2.8,intact,6,65.4,3.3,10.1039/C5RA24023A
+"CPO-27(Mg), 10% Ni",2.8,denuded,5,71.2,5.95,10.1039/C5RA24023A
+CPO-27(Ni),14.0,intact,6,95.0,0.98,10.1039/C5RA24023A
+CPO-27(Ni),14.0,denuded,5,92.34,1.79,10.1039/C5RA24023A

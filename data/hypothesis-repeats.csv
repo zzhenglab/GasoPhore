@@ -1,0 +1,5 @@
+material_id,temperature_K,pressure_Pa,seed,prespecified_NO_minus_CO_margin_mmol_g,gas,absolute_loading_mmol_g,confidence_halfwidth_mmol_g
+20531N2,298,30000,7517,0.02,CO,0.1825874,0.005183102
+20531N2,298,30000,7517,0.02,NO,0.2575468,0.001388961
+20531N2,298,30000,8923,0.02,CO,0.1807391,0.002292977
+20531N2,298,30000,8923,0.02,NO,0.2589757,0.00421474

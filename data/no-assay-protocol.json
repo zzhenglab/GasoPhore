@@ -1,0 +1,10 @@
+{
+  "kind": "hypothetical_closed_assay",
+  "initial_equivalent_nM": 10,
+  "aqueous_loss_half_time_min": 3,
+  "observation_time_min": 120,
+  "release_half_times_min": [
+    1,
+    6
+  ]
+}

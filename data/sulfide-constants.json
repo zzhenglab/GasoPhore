@@ -1,0 +1,14 @@
+{
+  "schema": "aqueous-acid-base-reference/1",
+  "solute": "H2S",
+  "medium": "dilute_water",
+  "temperature_K": 298.15,
+  "pKa1": 7.05,
+  "pKa2": 13.8,
+  "parameter_convention": "Aqueous spectrophotometric constants at 25 degrees Celsius from one primary study; the calculation uses dilute-solution concentration ratios.",
+  "source_doi": "10.1016/0016-7037(67)90038-5",
+  "source_locator": "Ellis and Milestone, The ionization constants of hydrogen sulphide from 20 to 90°C, abstract, 25°C values",
+  "comparison_pKa2_lower_bound": 17.0,
+  "comparison_source_doi": "10.1016/0016-7037(71)90036-6",
+  "comparison_locator": "Ellis and Giggenbach, Hydrogen sulphide ionization and sulphur hydrolysis in high temperature solution, abstract, 25°C lower bound"
+}

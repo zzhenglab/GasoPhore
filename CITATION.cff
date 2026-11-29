@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this version of GasoPhore when using the software or its research data."
+type: software
+title: "GasoPhore: Cross-Domain AI Agents for Discovering Materials for Gasotransmitter Storage"
+authors:
+  - family-names: Park
+    given-names: Saeun
+  - family-names: Feng
+    given-names: Bin
+  - family-names: Pal
+    given-names: Shyam Chand
+  - family-names: Zheng
+    given-names: Zhiling
+version: 1.0.0
+date-released: 2026-11-29
+repository-code: "https://github.com/zzhenglab/GasoPhore"
+url: "https://github.com/zzhenglab/GasoPhore/releases/tag/v1.0.0"
+license: MIT

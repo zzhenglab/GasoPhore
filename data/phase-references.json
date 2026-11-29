@@ -1,0 +1,67 @@
+{
+  "schema": "closed-acellular-library/1",
+  "species_references": {
+    "CO": {
+      "schema": "closed-acellular-reference/1",
+      "species": "CO",
+      "temperature_K": 298.15,
+      "henry": {
+        "value": 9.7e-06,
+        "unit": "mol m-3 Pa-1",
+        "medium": "pure water, infinite dilution",
+        "source": "https://doi.org/10.1002/BBPC.198200051"
+      },
+      "binding_reference": {
+        "reduced_equine_myoglobin": {
+          "Kd_uM": 0.022,
+          "source": "https://doi.org/10.1016/j.jbc.2024.107503",
+          "locator": "Results and CO competition methods, reference 26. Figure 4B control reports equimolar 4 µM nominal CO and reduced equine Mb at 25 °C.",
+          "observable": "CO bound to reduced purified equine myoglobin",
+          "medium": "anaerobic, 50 mM Tris-HCl, pH 7.6",
+          "source_treatment": "The publication uses a 22 nM reference dissociation constant. This finite-phase calculation uses the published reference; it does not independently fit that constant."
+        }
+      }
+    },
+    "H2S": {
+      "schema": "closed-acellular-reference/1",
+      "species": "H2S",
+      "temperature_K": 298.15,
+      "henry": {
+        "value": 0.001,
+        "unit": "mol m-3 Pa-1",
+        "medium": "pure water, infinite dilution",
+        "source": "https://doi.org/10.1139/V71-116"
+      },
+      "acid": {
+        "pKa": [
+          7.05,
+          13.8
+        ],
+        "source": "https://doi.org/10.1016/0016-7037(67)90038-5",
+        "locator": "Ellis and Milestone, 25 °C dilute-water reference ionization constants."
+      }
+    },
+    "NO": {
+      "schema": "closed-acellular-reference/1",
+      "species": "NO",
+      "temperature_K": 298.15,
+      "henry": {
+        "value": 1.9e-05,
+        "unit": "mol m-3 Pa-1",
+        "medium": "pure water, infinite dilution",
+        "source": "https://doi.org/10.1002/CBER.19010340210"
+      }
+    }
+  },
+  "evidence_scope": "Ideal water partition at 298.15 K, dilute solution and sourced equilibrium assumptions. Nominal assay concentrations are separate from measured free analyte. Buffer ionic strength, oxidation, surface reactions and sample-specific release kinetics require independent data.",
+  "external_method_comparators": [
+    {
+      "source": "https://pubmed.ncbi.nlm.nih.gov/41991745/",
+      "detail": "A 2026 water-analysis study measured sulfide through gas conversion and chemical capture on an Ag-BDC test paper. Its observable is recovered derivatized analyte. This is an independent analytical endpoint, not a calibration of the zirconium-framework fluorescence assay."
+    },
+    {
+      "source": "https://doi.org/10.2144/btn-2023-0075",
+      "detail": "The primary comparison evaluated independent colorimetric, chromatographic and electrochemical sulfide methods. Use a matched analytical calibration for a mass recovery result."
+    }
+  ]
+}
