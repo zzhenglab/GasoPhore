@@ -1,0 +1,82 @@
+{
+  "figure_census_utc": "2026-11-30T02:44:20.409938+00:00",
+  "native_returns": 9580,
+  "pressures_Pa": {
+    "100000": {
+      "admitted_triplets": 1607,
+      "by_gas": {
+        "CO": {
+          "returned": 1611
+        },
+        "H2S": {
+          "failed": 2,
+          "returned": 1609
+        },
+        "NO": {
+          "returned": 1611
+        }
+      },
+      "native_timing_by_gas": {
+        "CO": {
+          "median_s": 149.27,
+          "p90_s": 252.69,
+          "returns": 1611,
+          "single_worker_wall_h": 77.25234444444447
+        },
+        "H2S": {
+          "median_s": 889.72,
+          "p90_s": 2899.08,
+          "returns": 1609,
+          "single_worker_wall_h": 616.4818499999996
+        },
+        "NO": {
+          "median_s": 102.49,
+          "p90_s": 174.97,
+          "returns": 1611,
+          "single_worker_wall_h": 57.31991666666662
+        }
+      },
+      "precision_qualified_triplets": 1539,
+      "registered": 4833
+    },
+    "30000": {
+      "admitted_triplets": 1581,
+      "by_gas": {
+        "CO": {
+          "returned": 1583
+        },
+        "H2S": {
+          "returned": 1583
+        },
+        "NO": {
+          "returned": 1583
+        }
+      },
+      "native_timing_by_gas": {
+        "CO": {
+          "median_s": 134.38,
+          "p90_s": 228.936,
+          "returns": 1583,
+          "single_worker_wall_h": 66.08725277777772
+        },
+        "H2S": {
+          "median_s": 493.51,
+          "p90_s": 1768.2740000000001,
+          "returns": 1583,
+          "single_worker_wall_h": 366.7692388888892
+        },
+        "NO": {
+          "median_s": 92.56,
+          "p90_s": 156.84,
+          "returns": 1583,
+          "single_worker_wall_h": 49.51943055555548
+        }
+      },
+      "precision_qualified_triplets": 1404,
+      "registered": 4749
+    }
+  },
+  "registered": 9582,
+  "v1_0_0_returns": 9503,
+  "workstation_sample_utc": "2026-11-30T02:44:20.409938+00:00"
+}

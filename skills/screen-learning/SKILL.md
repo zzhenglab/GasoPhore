@@ -5,8 +5,24 @@ metadata:
   domain: General
 ---
 
-# Estimate the out-of-source predictive contribution of pore geometry, framework charge and wall chemistry
+# Test which descriptors improve predictions on unseen source families
 
-Use one gas, pressure, preparation population and uptake unit. Group source-related structures before fitting. Exclude target-derived descriptors, fit preprocessing within each training fold and retain missing-property counts. Block permutation measures predictive contribution conditional on the other supplied descriptors.
+Choose one gas, pressure, preparation class and uptake basis. Use intrinsic structure descriptors and group related observations by source. Fit imputation and the estimator inside each training fold. Permute descriptor blocks in held-out folds to estimate their conditional predictive contribution.
 
-`gasophore.screen_learning.summarize_screen` accepts JSON bytes with `scope="admitted_research"`, `unit="mmol/g"` a `condition` description and `rows`. Each row carries `crystal`, `group`, `q` and `x`. The descriptor keys are defined in `gasophore.screen_learning.BLOCKS`. Install the `chemistry` extra for this analysis.
+## Worked example
+
+The release contains 60 held-out descriptor-block comparisons. The example reads the MOF nitric oxide comparison at 0.30 bar and prints each estimate alongside its source-bootstrap interval.
+
+```python
+from gasophore.dataset import data_directory, read_table
+
+rows = read_table(data_directory(), "descriptor-importance.csv")
+for row in rows:
+    if row["condition"] == "MOF NO at 0.30 bar and 298 K":
+        print(row["descriptor_block"], row["permutation_loss_mmol_g"],
+              row["bootstrap_low"], row["bootstrap_high"])
+```
+
+To refit, pass JSON bytes to `gasophore.screen_learning.summarize_screen`. Supply `scope="admitted_research"`, `unit="mmol/g"`, the condition, and one row per crystal with `crystal`, source `group`, `q`, and intrinsic `x` fields listed in `BLOCKS`. The five-fold design requires at least 30 preparations and ten source groups. A positive held-out loss motivates a matched chemical test that can distinguish rival explanations. Install the `chemistry` extra to fit new models.
+
+[Model scores](../../data/screen-learning.csv) · [Permutation results](../../data/descriptor-importance.csv) · [Fitting code and descriptor names](https://github.com/zzhenglab/GasoPhore/blob/v1.1.0/src/gasophore/screen_learning.py)

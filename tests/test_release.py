@@ -3,6 +3,9 @@ import csv
 from hashlib import sha256
 import io
 import json
+import math
+from collections import Counter
+from statistics import mean, stdev
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -28,13 +31,61 @@ class ReleaseTests(unittest.TestCase):
             grouped={}
             n=0
             for (h,g,p,t),r in self.rows.items():
-                if p!=pressure or r["native_status"]!="returned":
+                if p!=pressure or r["in_v1_0_0_snapshot"]!="True":
                     continue
                 n+=1
                 if r["chemically_admitted"]=="True":
                     grouped.setdefault(h,[]).append(r["precision_pass"]=="True")
             self.assertEqual((n,sum(len(s)==3 for s in grouped.values()),sum(len(s)==3 and all(s) for s in grouped.values())),
                              (returns,admitted,precise))
+
+    def test_current_census_and_native_blocks(self):
+        census=read_reference(self.data,"inventory-census.json")
+        self.assertEqual(census["v1_0_0_returns"],9503)
+        self.assertEqual(census["registered"],len(self.rows))
+        self.assertEqual(census["native_returns"],sum(r["native_status"]=="returned" for r in self.rows.values()))
+        for pressure,summary in census["pressures_Pa"].items():
+            rows=[r for r in self.rows.values() if r["pressure_Pa"]==pressure]
+            self.assertEqual(len(rows),summary["registered"])
+            admitted={}
+            for gas,counts in summary["by_gas"].items():
+                self.assertEqual(Counter(r["native_status"] for r in rows if r["gas"]==gas),counts)
+            for r in rows:
+                blocks=[r[f"block_{i}_mmol_g"] for i in range(1,6)]
+                limits=[float(v) for v in r["timeout_limits_s"].split("|") if v]
+                self.assertEqual(len(limits),int(r["timeout_attempts"]))
+                self.assertTrue(all(v > 0 for v in limits))
+                if r["native_status"]=="failed":
+                    self.assertTrue(limits)
+                if r["native_status"]!="returned":
+                    self.assertTrue(all(v=="" for v in blocks))
+                    self.assertEqual(r["absolute_loading_mmol_g"],"")
+                    continue
+                values=list(map(float,blocks))
+                self.assertTrue(all(math.isfinite(v) for v in values))
+                self.assertTrue(math.isclose(mean(values),float(r["absolute_loading_mmol_g"]),rel_tol=3e-6,abs_tol=1e-10))
+                error=2.776*stdev(values)/math.sqrt(5)
+                self.assertTrue(math.isclose(error,float(r["confidence_halfwidth_mmol_g"]),rel_tol=5e-6,abs_tol=1e-10))
+                if r["chemically_admitted"]=="True":
+                    admitted.setdefault(r["material_id"],[]).append(r["precision_pass"]=="True")
+            triplets=[v for v in admitted.values() if len(v)==3]
+            self.assertEqual(len(triplets),summary["admitted_triplets"])
+            self.assertEqual(sum(all(v) for v in triplets),summary["precision_qualified_triplets"])
+
+    def test_registered_affinity_studies(self):
+        rows=read_table(self.data,"affinity-trajectories.csv.gz")
+        self.assertEqual(Counter(r["study"] for r in rows),
+                         {"100_family_screen":1204,"targeted_repeat":228,"dispersion_cutoff":24})
+        primary=read_table(self.data,"dispersion-contrasts.csv")
+        for r in (x for x in primary if x["observable"]=="H2S_over_CO"):
+            seeds=[x for x in rows if x["study"]=="dispersion_cutoff"
+                   and x["material_id"]==r["material_id"] and x["seed"]==r["seed"]]
+            mol={(x["gas"],float(x["effective_host_dispersion_cutoff_A"])):float(x["henry_mol_kg_Pa"]) for x in seeds}
+            ratio=mol["H2S",14]*mol["CO",12]/(mol["CO",14]*mol["H2S",12])
+            self.assertAlmostEqual(ratio,float(r["ratio_14A_to_12A"]))
+            self.assertEqual(r["two_seed_status"],"unresolved")
+        contrasts=read_table(self.data,"thermal-contrasts.csv")
+        self.assertEqual(len({r["material_id"] for r in contrasts}),100)
 
     def test_prepared_structure_identity(self):
         with ZipFile(self.data/"raspa-inputs.zip") as z:

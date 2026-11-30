@@ -7,12 +7,12 @@ authors:
     given-names: Saeun
   - family-names: Feng
     given-names: Bin
-  - family-names: Pal
-    given-names: Shyam Chand
+  - family-names: Walther
+    given-names: Peter
   - family-names: Zheng
     given-names: Zhiling
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-11-29
 repository-code: "https://github.com/zzhenglab/GasoPhore"
-url: "https://github.com/zzhenglab/GasoPhore/releases/tag/v1.0.0"
+url: "https://github.com/zzhenglab/GasoPhore/releases/tag/v1.1.0"
 license: MIT

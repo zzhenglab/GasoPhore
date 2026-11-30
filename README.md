@@ -2,23 +2,27 @@
 
 ## Overview
 
-GasoPhore connects a research model to scientific instruments for materials chemistry and chemical biology. Its published demonstration follows nitric oxide, carbon monoxide and hydrogen sulfide from porous framework inventories to questions about molecular availability. Each research session records the hypothesis, selected skill, returned evidence and revision.
+GasoPhore connects a research model to instruments in materials chemistry and chemical biology. Its demonstration follows nitric oxide, carbon monoxide and hydrogen sulfide from adsorption in porous frameworks to measurements of release and biochemical response. Each research session retains the hypothesis, instrument choice, observation and revision.
+
+<img src="assets/overview.svg" alt="Gas inventories for 1,404 qualified frameworks and frontier recovery over three acquisition rounds." width="720">
+
+At 0.30 bar, each point represents a framework with precision-qualified measurements for all three gases. The acquisition curves give mean frontier-member recovery across four independent panels. [Reproduce the figure](examples/06_plot_overview.py).
 
 ## Installation
 
-Use Python 3.10 or newer. From a terminal in an activated virtual environment, run
+Use Python 3.10 or newer in a virtual environment. The downloadable wheel also includes the skill guides, example programs and research tables.
 
 ```sh
-git clone --branch v1.0.0 https://github.com/zzhenglab/GasoPhore.git
+git clone --branch v1.1.0 https://github.com/zzhenglab/GasoPhore.git
 cd GasoPhore
 python -m pip install .
 ```
 
-The base installation includes the scientific tables and four offline examples. Optional extras install the live model client (`.[agent]`), molecular descriptors and learning (`.[chemistry]`), or periodic geometry tools (`.[geometry]`).
+Optional extras install the model client (`.[agent]`), molecular tools (`.[chemistry]`), crystal geometry tools (`.[geometry]`) or plotting (`.[plots]`).
 
 ## Scientific skills
 
-[Skill instructions](skills) cover evidence retrieval, acquisition, crystal identity, sorption, charge interventions, linker chemistry, speciation, phase exchange and biochemical kinetics. Run `gasophore skills` to list the actions available to the research model.
+The [17 skill guides](skills/README.md) give the inputs, executable example, supporting dataset and interpretation for each operation. Start with [gas adsorption](skills/porous-sorption/SKILL.md), [descriptor importance](skills/screen-learning/SKILL.md) or [biochemical kinetics](skills/biochemical-kinetics/SKILL.md). Run `gasophore skills` for the actions available to the live agent.
 
 ## Quick start
 
@@ -29,17 +33,17 @@ python examples/03_cross_domain.py
 python examples/04_acquisition.py
 ```
 
-These examples retrieve a GCMC result and prepare its inputs, test a registered hypothesis, compare published release evidence with conditional enzyme responses, and independently score archived agent purchases. To execute a new simulation, supply a Linux RASPA 3.0.24 executable:
+These offline examples retrieve and prepare GCMC, test a registered chemical hypothesis, compare exposure histories and rescore archived acquisitions. To execute an independent trajectory with Linux RASPA 3.0.24 installed:
 
 ```sh
 gasophore gcmc 16110N3 CO 30000 co-run --seed 89117 --engine raspa3
 ```
 
-[Live research](examples/05_live_research.py) requires the agent extra, an available model and `OPENAI_API_KEY`. Each step can purchase one provider call. Passing `--engine` to `gasophore research` enables model-selected local GCMC repeats. A named SQLite study retains the evidence and decisions across invocations.
+The [live agent example](examples/05_live_research.py) uses an available model, the agent extra and `OPENAI_API_KEY`. A named SQLite study retains decisions and results between invocations.
 
 ## Computational data
 
-The [data directory](data) contains 9,503 returned short trajectories across 810 MOFs and 801 COFs, structural descriptors, dilute affinities, charge interventions, molecular and biochemical calculations, and independent evaluation results. The [data guide](data/README.md) gives conditions, qualification rules, source credit and units.
+The [tables and inputs](data/README.md) cover 810 MOFs and 801 COFs, 9,582 registered gas–pressure conditions, molecular and biochemical references, chemical interventions and independent acquisition benchmarks. At 1 bar, 1,609 of 1,611 H₂S trajectories returned. Each return includes the loading, uncertainty and five block means. The census gives the population shown in Figure 2. The `in_v1_0_0_snapshot` field also recovers the first release.
 
 <img src="assets/cpo27.svg" alt="Humidity-triggered NO release and intact-artery relaxation for four CPO-27 compositions, measured in separate assays." width="480">
 
@@ -51,4 +55,4 @@ python -m unittest discover -s tests -v
 
 ## Citation and license
 
-Cite the [versioned release](https://github.com/zzhenglab/GasoPhore/releases/tag/v1.0.0) using [CITATION.cff](CITATION.cff). The [MIT license](LICENSE) covers the software. Data attribution and reuse terms appear in the [data guide](data/README.md).
+Cite the [versioned release](https://github.com/zzhenglab/GasoPhore/releases/tag/v1.1.0) using [CITATION.cff](CITATION.cff). The [MIT license](LICENSE) covers the software. [Data credits and reuse terms](data/README.md#sources-and-reuse) identify third-party sources.

@@ -4,25 +4,26 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gasophore"
-version = "1.0.0"
+version = "1.1.0"
 description = "Scientific skills and acquisition experiments for porous gas reservoirs"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [
-  {name = "Saeun Park"}, {name = "Bin Feng"}, {name = "Shyam Chand Pal"}, {name = "Zhiling Zheng"}
+  {name = "Saeun Park"}, {name = "Bin Feng"}, {name = "Peter Walther"}, {name = "Zhiling Zheng"}
 ]
 dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2"]
 
 [project.optional-dependencies]
 agent = ["openai>=1.80,<3"]
-chemistry = ["rdkit>=2023.9", "scikit-learn>=1.4,<2"]
+chemistry = ["rdkit>=2023.9", "scikit-learn>=1.6,<2"]
+plots = ["matplotlib>=3.7,<4"]
 geometry = ["gemmi>=0.6.5,<1"]
 
 [project.urls]
 Repository = "https://github.com/zzhenglab/GasoPhore"
-Data = "https://github.com/zzhenglab/GasoPhore/tree/v1.0.0/data"
+Data = "https://github.com/zzhenglab/GasoPhore/tree/v1.1.0/data"
 
 [project.scripts]
 gasophore = "gasophore.cli:main"
@@ -32,6 +33,7 @@ where = ["src"]
 
 [tool.setuptools.data-files]
 "share/gasophore/data" = ["data/*.csv", "data/*.gz", "data/*.json", "data/*.zip", "data/README.md"]
+"share/gasophore/examples" = ["examples/*.py"]
 "share/gasophore/skills" = ["skills/README.md"]
 "share/gasophore/skills/porous-literature" = ["skills/porous-literature/SKILL.md"]
 "share/gasophore/skills/porous-design" = ["skills/porous-design/SKILL.md"]

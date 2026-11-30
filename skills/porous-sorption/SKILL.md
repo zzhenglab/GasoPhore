@@ -5,10 +5,43 @@ metadata:
   domain: Materials
 ---
 
-# Retrieve pure-gas adsorption, prepare a matched GCMC input or evaluate a single experimental isotherm
+# Retrieve a qualified loading or prepare a matched GCMC trajectory
 
-Identify the material, gas, temperature and branch. Inspect the experimental pressure convention and the loading basis before combining endpoints. A short native trajectory carries both its preparation admission and numerical precision.
+Specify the prepared material, pure gas and pressure in pascals. The released inventory uses 298 K, 1,500 initialization cycles and 5,000 production cycles. Each record gives the native return state, chemical admission, sampling precision and five block means in mmol/g where a trajectory returned.
 
-Run `python examples/01_adsorption.py`. Supply an external RASPA 3.0.24 executable to `gasophore gcmc` to run a new seed. For an experimental trace, `gasophore.material_measurements.sorption_analysis` resolves an ISODB-format record and brackets the requested pressures.
+## Worked example
 
-A live study supplied with a local engine can select `gcmc_repeat`. The original seed reuses its registered return. A fresh seed runs the instrument and records a new result.
+Look up CO at 0.30 bar in 16110N3. The original loading is 0.1526721 mmol/g. The same call at 100,000 Pa identifies the separate 1-bar trajectory.
+
+```python
+from gasophore.dataset import inventory
+
+for pressure in (30000, 100000):
+    row = inventory("16110N3", "CO", pressure)
+    print(pressure, row["status"], row["absolute_loading_mmol_g"],
+          row["confidence_halfwidth_mmol_g"])
+```
+
+Use the native seed for exact reuse. To calculate a new seed, run `gasophore gcmc 16110N3 CO 30000 co-run --seed 89117 --engine raspa3` with Linux RASPA 3.0.24. The input preparer also runs offline when the engine flag is omitted. A timeout leaves the loading empty. A diagnostic result from a chemically excluded preparation stays outside rankings.
+
+## Compare populations and pressures
+
+The short inventory registers 1,583 preparations at 0.30 bar and 1,611 at 1.00 bar for each gas. Join the two states on the prepared material identifier. A gas-specific pressure comparison uses the preparations whose two returns pass chemical admission and numerical precision. A three-gas comparison adds that requirement for every gas. The [census](../../data/inventory-census.json) reports both completion and three-gas precision. Singly sampled GCMC returns estimate equilibrium loading under the chosen force field.
+
+## Examine dilute affinity
+
+The two-cutoff study supplies 24 independent-seed trajectories in two public COFs. Select the H₂S/CO ratio to evaluate whether changing a dispersion cutoff changed the relative affinity. The source table retains both seed intervals for each preparation.
+
+```python
+from gasophore.dataset import data_directory, read_table
+
+rows = read_table(data_directory(), "dispersion-contrasts.csv")
+for row in rows:
+    if row["material_id"] == "13077N2" and row["observable"] == "H2S_over_CO":
+        print(row["seed"], row["ratio_14A_to_12A"], row["simultaneous_low"],
+              row["simultaneous_high"], row["two_seed_status"])
+```
+
+At 298 K the ratio increased by about 9% in both seeds. Both intervals included unity. A reader can inspect the [underlying Henry coefficients](../../data/affinity-trajectories.csv.gz) before transferring this cutoff comparison to another framework.
+
+[All registered short states](../../data/adsorption.csv.gz) · [Inputs and numerical conditions](../../data/README.md) · [Offline example](../../examples/01_adsorption.py)
