@@ -31,6 +31,15 @@ GasoPhore has 17 documented skills. Each guide supplies a scientific question, t
 | Chemical biology | 1,575 gas–water equilibrium calculations, 120 phase-exchange scenarios and 88 NO–sGC responses. A separate table contains 68 published CO release and reporter measurements. [CO observations](../data/co-release.csv) |
 | Adaptive acquisition | 184 registered candidates in eight source-disjoint panels. The separate two-objective evaluation covers 80 preparations in four panels, with two initial conditions per panel. [Acquisition histories](../data/acquisition-histories.csv.gz) |
 
+## Follow a research question through the skills
+
+| Research question | Sequence and decision | Evidence to retain |
+| --- | --- | --- |
+| Which crystals gain the most H?S between 0.30 and 1.00 bar? | Resolve the preparation with [crystal identity](porous-structure/SKILL.md). Retrieve both inventories with [gas adsorption](porous-sorption/SKILL.md). Pair the same host and retain preparations passing both qualification checks at both pressures. | Two loadings, their halfwidths, the paired gain in mmol/g and the number of eligible pairs in each framework class. |
+| Does pore chemistry account for a population trend? | Use [screen learning](screen-learning/SKILL.md) to test generalization across source families. Select a candidate motif and use [charge interventions](porous-charge/SKILL.md) to compare its perturbed and control preparations at matched conditions. | Held-out error, the direction and uncertainty of the intervention, and any families with an opposing sign. |
+| Can a storage observation inform a biochemical measurement? | Trace the specimen through [literature](porous-literature/SKILL.md), identify the measured species with [assay evidence](acellular-assay-evidence/SKILL.md), then supply a measured or explicitly prescribed exposure history to [kinetics](biochemical-kinetics/SKILL.md). | Material identity, assay matrix, independent calibration and the measurement needed to test the predicted response. |
+| Did acquisition outperform conventional selection? | Use [campaign evaluation](porous-campaign/SKILL.md) with identical panels, starts and query budgets for each policy. Score independently measured endpoints after every round. | Panel-level trajectories, recovery, cost, ties and baseline wins. |
+
 ## Run the worked examples
 
 From the repository root, install the scientific extras and execute the guides as an offline test. The RDKit version below reproduces the molecular graphs used by the published partition assay.

@@ -27,3 +27,7 @@ for row in out["histories"]:
 Compare the two calibrations separately and inspect the mass residual before interpreting an effect of timing. The investigators prescribed these input histories. A material-specific prediction requires measured release in the relevant medium and an applicable exposure-loss model.
 
 [Scenario library](../../data/sgc-response.csv.gz) · [Calibrations and primary sources](../../data/sgc-calibrations.json) · [Numerical solver](https://github.com/zzhenglab/GasoPhore/blob/v1.1.0/src/gasophore/assay_response.py)
+
+## Carry an exposure estimate into the assay
+
+Specify enzyme preparation and calibration, sampling time and the dissolved NO concentration history. Keep the published calibrations separate when their responses diverge. The [cross-domain example](../../examples/03_cross_domain.py) retrieves release evidence, runs the same exposure protocol through both calibrations and verifies reuse of the numerical result. Report the direction of the response under each calibration and identify which aqueous measurement could discriminate between the proposed histories.

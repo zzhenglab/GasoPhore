@@ -43,6 +43,8 @@ The [live agent example](examples/05_live_research.py) uses an available model, 
 
 ## Computational data
 
+[Download the GCMC results ZIP](https://github.com/zzhenglab/GasoPhore/releases/download/v1.1.0/gasophore-gcmc-results-v1.1.0.zip) for the finite-pressure inventories, block uncertainties, native engine properties, fixed-cohort results and matched simulation inputs.
+
 The [tables and inputs](data/README.md) cover 810 MOFs and 801 COFs, 9,582 registered gas–pressure conditions, molecular and biochemical references, chemical interventions and independent acquisition benchmarks. At 1 bar, 1,609 of 1,611 H₂S trajectories returned. Each return includes the loading, uncertainty and five block means. The census gives the population shown in Figure 2. The `in_v1_0_0_snapshot` field also recovers the first release.
 
 <img src="assets/cpo27.svg" alt="Humidity-triggered NO release and intact-artery relaxation for four CPO-27 compositions, measured in separate assays." width="480">

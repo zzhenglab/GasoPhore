@@ -9,6 +9,10 @@ metadata:
 
 Start with a candidate panel, initially visible observations, a query budget and a scoring endpoint. Keep material families together when defining partitions. Give every policy the same starting information and charge for each newly queried material.
 
+## Choose the evaluation unit
+
+Keep the panel, starting observations, objective and query budget together when comparing policies. A new starting condition on the same panel measures sensitivity to initialization. A source-disjoint panel tests transfer to different materials. Compute recovery within each panel before summarizing across panels. Trace a change in the frontier back to the queried preparation and its independent endpoint. The [acquisition example](../../examples/04_acquisition.py) reconstructs the round history for each material population.
+
 ## Worked example
 
 The released eight-round campaigns span 184 crystals across mixed, MOF and COF panels. The two-objective study uses a separate 80-crystal population. Frontier area measures the volume of objective space recovered. Frontier membership measures how many independently qualified materials the policy found.

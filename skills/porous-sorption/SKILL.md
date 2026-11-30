@@ -28,6 +28,10 @@ Use the native seed for exact reuse. To calculate a new seed, run `gasophore gcm
 
 The short inventory registers 1,583 preparations at 0.30 bar and 1,611 at 1.00 bar for each gas. Join the two states on the prepared material identifier. A gas-specific pressure comparison uses the preparations whose two returns pass chemical admission and numerical precision. A three-gas comparison adds that requirement for every gas. The [census](../../data/inventory-census.json) reports both completion and three-gas precision. Singly sampled GCMC returns estimate equilibrium loading under the chosen force field.
 
+### Reproduce a pressure comparison from the download
+
+Unzip the [GCMC results](https://github.com/zzhenglab/GasoPhore/releases/download/v1.1.0/gasophore-gcmc-results-v1.1.0.zip) and read `data/adsorption.csv`. Choose one gas, require `native_status=returned`, `chemically_admitted=True` and `precision_pass=True`, then pair rows by material ID and temperature. Subtract the 30,000 Pa loading from the 100,000 Pa loading before taking the median across preparations. Joining the pairs to `data/frameworks.csv` gives separate MOF and COF distributions. For H?S the reference medians are 0.971 and 2.198 mmol/g, respectively. Use the five blocks to inspect the precision of an unusual point. A new seed supplies an independent measurement.
+
 ## Examine dilute affinity
 
 The two-cutoff study supplies 24 independent-seed trajectories in two public COFs. Select the H₂S/CO ratio to evaluate whether changing a dispersion cutoff changed the relative affinity. The source table retains both seed intervals for each preparation.

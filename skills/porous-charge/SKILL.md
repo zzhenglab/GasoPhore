@@ -25,3 +25,7 @@ for r in rows:
 Count a refinement as another measurement of the same preparation. Select a directional claim only after the registered uncertainty and control checks pass. A charge perturbation tests a contribution within the interaction model. An actual functional-group substitution introduces new atoms, geometry and chemistry.
 
 [Matched interventions](../../data/site-interventions.csv) · [Crystal preparation and charge admission](../../data/frameworks.csv.gz)
+
+## Transfer the intervention to a second framework
+
+Match the periodic motif, charge assignment and guest model. Record which atoms change and how compensating charges preserve the cell charge. Compare the same control and intervention within each prepared crystal before combining effects across source families. Carry an imprecise or sign-reversed response back to [hypothesis testing](../porous-design/SKILL.md) with the original prediction and interval.
