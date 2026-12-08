@@ -39,6 +39,7 @@ These offline examples retrieve and prepare GCMC, test a registered chemical hyp
 gasophore gcmc 16110N3 CO 30000 co-run --seed 89117 --engine raspa3
 ```
 
+For an NO tutorial at 298 K and 1 bar, prepare inputs with `gasophore gcmc 16110N3 NO 100000 no-run --seed 89117`; add `--engine raspa3` to run them with Linux RASPA 3.0.24 installed.
 The [live agent example](examples/05_live_research.py) uses an available model, the agent extra and `OPENAI_API_KEY`. A named SQLite study retains decisions and results between invocations.
 
 ## Computational data
